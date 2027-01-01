@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from "react";
+import "./ChatWidget.css";
 
 import {
   MessageCircle,
@@ -8,7 +9,6 @@ import {
   Headphones,
   LoaderCircle,
   Send,
-  CheckCircle2,
 } from "lucide-react";
 
 import { io } from "socket.io-client";
@@ -19,11 +19,8 @@ import {
   getWidgetMessages,
 } from "./widgetApi";
 
-
-
 const SOCKET_URL =
-  import.meta.env.VITE_SOCKET_URL ||
-  "http://localhost:5000";
+  import.meta.env.VITE_SOCKET_URL || "http://localhost:5000";
 
 const ChatWidget = ({ workspaceId }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -52,14 +49,14 @@ const ChatWidget = ({ workspaceId }) => {
   const socketRef = useRef(null);
   const messagesEndRef = useRef(null);
 
-  // Automatically scroll to the latest message.
+  // Scroll to the latest message.
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
       behavior: "smooth",
     });
   }, [messages]);
 
-  // Establish customer socket connection.
+  // Establish customer Socket.IO connection.
   useEffect(() => {
     if (
       !isOpen ||
@@ -110,9 +107,7 @@ const ChatWidget = ({ workspaceId }) => {
     });
 
     socket.on("new_message", (newMessage) => {
-      if (
-        newMessage.conversationId !== conversation._id
-      ) {
+      if (newMessage.conversationId !== conversation._id) {
         return;
       }
 
@@ -134,12 +129,7 @@ const ChatWidget = ({ workspaceId }) => {
       socketRef.current = null;
       setSocketConnected(false);
     };
-  }, [
-    isOpen,
-    view,
-    sessionToken,
-    conversation?._id,
-  ]);
+  }, [isOpen, view, sessionToken, conversation?._id]);
 
   const handleChange = (e) => {
     setFormData({
@@ -171,7 +161,6 @@ const ChatWidget = ({ workspaceId }) => {
 
       setCustomer(response.customer);
       setSessionToken(response.sessionToken);
-
       setView("compose");
     } catch (err) {
       setError(
@@ -183,7 +172,7 @@ const ChatWidget = ({ workspaceId }) => {
     }
   };
 
-  // Create conversation with the first message.
+  // Create conversation with first message.
   const handleCreateConversation = async (e) => {
     e.preventDefault();
 
@@ -211,7 +200,6 @@ const ChatWidget = ({ workspaceId }) => {
 
       setConversation(newConversation);
 
-      // Load the initial message from MongoDB.
       const historyResponse = await getWidgetMessages({
         workspaceId,
         sessionToken,
@@ -230,7 +218,7 @@ const ChatWidget = ({ workspaceId }) => {
     }
   };
 
-  // Send a follow-up customer message.
+  // Send follow-up message.
   const handleSendReply = (e) => {
     e.preventDefault();
 
@@ -269,26 +257,6 @@ const ChatWidget = ({ workspaceId }) => {
     );
   };
 
-  const handleReset = () => {
-    socketRef.current?.disconnect();
-    socketRef.current = null;
-
-    setView("welcome");
-    setCustomer(null);
-    setSessionToken(null);
-    setConversation(null);
-    setFirstMessage("");
-    setReply("");
-    setMessages([]);
-    setError("");
-    setSocketConnected(false);
-
-    setFormData({
-      name: "",
-      email: "",
-    });
-  };
-
   const formatTime = (date) => {
     if (!date) return "";
 
@@ -302,7 +270,6 @@ const ChatWidget = ({ workspaceId }) => {
     <div className="cd-widget-container">
       {isOpen && (
         <div className="cd-chat-window">
-
           {/* Header */}
           <div className="cd-chat-header">
             <div className="cd-header-profile">
@@ -345,8 +312,7 @@ const ChatWidget = ({ workspaceId }) => {
 
                 <p>
                   Welcome to our support center.
-                  Let us know who you are so our team
-                  can help you.
+                  Let us know who you are so our team can help you.
                 </p>
 
                 <button
@@ -409,9 +375,7 @@ const ChatWidget = ({ workspaceId }) => {
                   maxLength={254}
                 />
 
-                {error && (
-                  <div className="cd-error">{error}</div>
-                )}
+                {error && <div className="cd-error">{error}</div>}
 
                 <button
                   type="submit"
@@ -420,10 +384,7 @@ const ChatWidget = ({ workspaceId }) => {
                 >
                   {loading ? (
                     <>
-                      <LoaderCircle
-                        className="cd-spinner"
-                        size={18}
-                      />
+                      <LoaderCircle className="cd-spinner" size={18} />
                       Connecting...
                     </>
                   ) : (
@@ -482,9 +443,7 @@ const ChatWidget = ({ workspaceId }) => {
                   {firstMessage.length}/2000
                 </div>
 
-                {error && (
-                  <div className="cd-error">{error}</div>
-                )}
+                {error && <div className="cd-error">{error}</div>}
 
                 <button
                   type="submit"
@@ -493,10 +452,7 @@ const ChatWidget = ({ workspaceId }) => {
                 >
                   {loading ? (
                     <>
-                      <LoaderCircle
-                        className="cd-spinner"
-                        size={18}
-                      />
+                      <LoaderCircle className="cd-spinner" size={18} />
                       Sending...
                     </>
                   ) : (
@@ -544,10 +500,7 @@ const ChatWidget = ({ workspaceId }) => {
                       }`}
                     >
                       <p>{item.message}</p>
-
-                      <span>
-                        {formatTime(item.createdAt)}
-                      </span>
+                      <span>{formatTime(item.createdAt)}</span>
                     </div>
                   </div>
                 ))}
@@ -587,10 +540,7 @@ const ChatWidget = ({ workspaceId }) => {
                   aria-label="Send message"
                 >
                   {sending ? (
-                    <LoaderCircle
-                      className="cd-spinner"
-                      size={19}
-                    />
+                    <LoaderCircle className="cd-spinner" size={19} />
                   ) : (
                     <Send size={19} />
                   )}
@@ -607,19 +557,16 @@ const ChatWidget = ({ workspaceId }) => {
         </div>
       )}
 
-      {/* Chat launcher */}
+      {/* Floating chat launcher */}
       <button
+        type="button"
         className="cd-launcher"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => setIsOpen((previous) => !previous)}
         aria-label={
           isOpen ? "Close support chat" : "Open support chat"
         }
       >
-        {isOpen ? (
-          <X size={27} />
-        ) : (
-          <MessageCircle size={27} />
-        )}
+        {isOpen ? <X size={27} /> : <MessageCircle size={27} />}
       </button>
     </div>
   );

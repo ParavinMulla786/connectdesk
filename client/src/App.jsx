@@ -1,5 +1,4 @@
-
-import {
+﻿import {
   BrowserRouter,
   Navigate,
   Route,
@@ -10,6 +9,7 @@ import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/layout/DashboardLayout";
 
+import Landing from "./pages/public/Landing";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import Dashboard from "./pages/dashboard/Dashboard";
@@ -25,45 +25,26 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
-          {/* Public routes */}
+          <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/widget-preview" element={<WidgetPreview />} />
 
-          {/* Customer widget preview */}
-          <Route
-            path="/widget-preview"
-            element={<WidgetPreview />}
-          />
-
-          {/* Protected dashboard routes */}
           <Route element={<ProtectedRoute />}>
             <Route element={<DashboardLayout />}>
               <Route path="/dashboard" element={<Dashboard />} />
-
               <Route path="/inbox" element={<Inbox />} />
-
               <Route
                 path="/inbox/:conversationId"
                 element={<Conversation />}
               />
-
               <Route path="/customers" element={<Customers />} />
               <Route path="/agents" element={<Agents />} />
               <Route path="/settings" element={<Settings />} />
             </Route>
           </Route>
 
-          {/* Default route */}
-          <Route
-            path="/"
-            element={<Navigate to="/dashboard" replace />}
-          />
-
-          {/* Unknown routes */}
-          <Route
-            path="*"
-            element={<Navigate to="/dashboard" replace />}
-          />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>
