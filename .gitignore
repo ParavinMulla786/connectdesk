@@ -1,21 +1,43 @@
+﻿# Dependencies
 node_modules/
+
+# Environment secrets
 .env
+.env.*
+!.env.example
 .env.local
+
+# Build output
 dist/
 build/
 coverage/
-.DS_Store
-# Environment secrets
-.env.*
-!.env.example
+client/dist-widget/
 
 # Logs and private keys
 *.log
 *.pem
 
-# Generated widget build
-client/dist-widget/
-
 # Backup files
 *.backup
 *.bak
+
+# Operating system
+.DS_Store
+
+# Node.js logs and diagnostics
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Test coverage
+lib-cov/
+*.lcov
+.nyc_output/
