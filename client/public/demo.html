@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConnectDesk External Website Demo</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    header {
+      padding: 24px 8%;
+      background: #0f172a;
+      color: white;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 70px auto;
+      padding: 40px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    p {
+      line-height: 1.7;
+      color: #475569;
+    }
+
+    .notice {
+      margin-top: 30px;
+      padding: 20px;
+      background: #eff6ff;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>Example Business Website</h2>
+  </header>
+
+  <main>
+    <h1>Welcome to our website!</h1>
+
+    <p>
+      This is an independent website demonstrating the
+      ConnectDesk customer-support widget.
+    </p>
+
+    <div class="notice">
+      <strong>Need assistance?</strong>
+      <p>
+        Click the support chat button in the bottom-right
+        corner to contact our support team.
+      </p>
+    </div>
+  </main>
+
+  <!-- ConnectDesk embed integration -->
+  <script
+    src="/widget.js"
+    data-workspace="6b32a123f7b405d5498f7c77"
+    async>
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+node_modules/
+.env
+.env.local
+dist/
+build/
+coverage/
+.DS_Store
+# Environment secrets
+.env.*
+!.env.example
+
+# Logs and private keys
+*.log
+*.pem
+
+# Generated widget build
+client/dist-widget/
+
+# Backup files
+*.backup
+*.bak

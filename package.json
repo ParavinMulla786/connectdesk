@@ -1,0 +1,15 @@
+{
+  "name": "connectdesk",
+  "version": "1.0.0",
+  "description": "Real-time customer support SaaS built with MERN Stack and Socket.IO",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm --prefix server test",
+    "build": "npm --prefix client run build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "private": true
+}
