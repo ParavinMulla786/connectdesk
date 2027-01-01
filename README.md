@@ -1,84 +1,112 @@
-# ConnectDesk — Real-Time Customer Support Platform
+# ConnectDesk – Real-Time Customer Support Platform
 
-**A MERN Stack customer support platform with real-time messaging, a multi-tenant workspace architecture, and an embeddable customer chat widget.**
+**A full-stack MERN customer support SaaS application featuring multi-tenant workspace architecture, secure customer chat widget integration, and real-time messaging using Socket.IO.**
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express.js-API-000000?logo=express)](https://expressjs.com/)
+[![Express.js](https://img.shields.io/badge/Express.js-API-000000?logo=express)](https://expressjs.com/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![Socket.IO](https://img.shields.io/badge/Socket.IO-Real--Time-010101?logo=socket.io)](https://socket.io/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+
+**GitHub Repository:** [ParavinMulla786/connectdesk](https://github.com/ParavinMulla786/connectdesk)
 
 ---
 
-## 📌 Overview
+## 📌 Project Overview
 
-ConnectDesk is a real-time customer support application designed to help businesses manage customer conversations through a centralized support dashboard.
+ConnectDesk is a real-time customer support platform that helps businesses communicate with their website visitors through an embeddable live chat widget and a centralized support dashboard.
 
-It provides an embeddable chat widget through which website visitors can contact a support team. Administrators and agents can manage incoming conversations, exchange messages instantly, assign conversations, and track customer activity.
+Businesses can create their own workspaces, configure website domains, receive customer messages, and manage conversations through administrators and support agents.
 
-The application follows a workspace-based architecture with role-based access control and workspace-scoped data access.
+The platform follows a workspace-based multi-tenant architecture that keeps business data separated while allowing multiple workspaces to use the same application.
 
-This project demonstrates practical full-stack development concepts, including REST API design, authentication, authorization, real-time communication, database relationships, middleware, and frontend-backend integration.
+Unlike a basic chat application, ConnectDesk combines customer-facing widget integration, separate authentication flows, role-based access control, workspace-level data isolation, and real-time communication.
 
 ## ✨ Key Features
 
-### 🔐 Authentication & Authorization
+### 🔐 1. Authentication & Role-Based Access Control
 - Admin and agent authentication.
 - JWT-based authentication.
+- Secure password hashing.
 - Protected frontend routes and backend APIs.
-- Role-based access control.
-- Password hashing.
+- Role-based authorization.
 - Workspace-specific user access.
 
-### 🏢 Workspace Management
+### 🏢 2. Multi-Tenant Workspace Management
 - Workspace creation during registration.
 - Workspace-specific customer and conversation data.
 - Workspace settings management.
-- Website URL and allowed-domain configuration.
+- Website URL configuration.
+- Allowed-domain management.
 - Admin-only workspace settings updates.
+- Workspace-level data isolation.
 
-### 💬 Customer Chat Widget
-- Customer-facing website chat widget.
+### 💬 3. Secure Embeddable Customer Chat Widget
+- Customer-facing chat widget for external websites.
+- Workspace identification.
 - Customer identification.
-- Secure widget authentication.
-- Workspace and allowed-domain validation.
-- Real-time customer-agent messaging.
-- Widget demonstration page.
+- Widget-specific JWT authentication.
+- Website-origin and allowed-domain validation.
+- Real-time customer-agent communication.
+- Dedicated widget demonstration page.
 
-### 📥 Agent Inbox
-- Centralized conversation inbox.
-- Real-time message updates using Socket.IO.
+### 📥 4. Real-Time Agent Inbox
+- Centralized customer conversation inbox.
+- Instant message updates using Socket.IO.
 - Conversation search and filtering.
-- Conversation assignment.
+- Admin-controlled conversation assignment.
 - Unread message counts.
 - Mark conversations as read.
 - Close and reopen conversations.
-- Agents can access conversations assigned to them.
+- Agents can access only their assigned conversations.
 
-### 👥 Customer Management
-- Customer listing.
-- Customer email and profile information.
+### 👥 5. Customer Management
+- Workspace-specific customer listing.
+- Customer name and email information.
 - Conversation count per customer.
-- Customer search.
+- Customer search functionality.
 - Customer activity information.
 
-### 🟢 Agent Management
+### 🟢 6. Agent Management & Presence
 - Workspace agent listing.
-- Agent online/offline presence.
+- Agent online/offline status.
 - Last-seen information.
-- Admin-controlled conversation assignment.
+- Conversation assignment by administrators.
 
-### ⚙️ Security & Reliability
+### 🛡️ 7. Security & Reliability
+- JWT authentication and authorization.
+- Workspace-scoped database queries.
+- Widget customer authentication.
+- Protected Socket.IO conversation rooms.
 - Helmet security headers.
 - CORS configuration.
 - API rate limiting.
-- Request validation.
+- Input validation.
 - Centralized error handling.
-- Workspace-scoped database queries.
-- Protected Socket.IO conversation rooms.
 
-## 🛠️ Tech Stack
+---
+
+## ⭐ What Makes ConnectDesk Different?
+
+The main engineering focus of ConnectDesk is combining multiple real-world SaaS concepts into one application.
+
+| Feature | Implementation |
+|---|---|
+| Multi-tenant architecture | Workspace-based data isolation |
+| External website integration | Embeddable customer chat widget |
+| Separate authentication | Dashboard JWT and widget customer JWT |
+| Website security | Allowed-domain and origin validation |
+| Real-time communication | Socket.IO |
+| Access control | Admin and agent role-based permissions |
+| Conversation security | Workspace and agent authorization |
+| Agent availability | Online/offline presence and last-seen tracking |
+
+**Signature feature:** A business can configure its workspace, authorize its website domain, integrate the customer chat widget, receive customer messages, and manage conversations through authorized support agents in real time.
+
+---
+
+## 🛠️ Technology Stack
 
 | Layer | Technologies |
 |---|---|
@@ -93,48 +121,52 @@ This project demonstrates practical full-stack development concepts, including R
 | Testing | Node.js Test Runner, Native Fetch |
 | Development tools | Git, GitHub, Postman, VS Code |
 
+---
+
 ## 🏗️ Application Architecture
 
 ```text
-                    CONNECTDESK
-                         |
-          +--------------+--------------+
-          |                             |
-     Customer Website              Support Dashboard
-          |                             |
-     Chat Widget                  React Application
-          |                             |
-          +--------------+--------------+
-                         |
-                    REST APIs
-                         |
-                  Express Server
-                         |
-          +--------------+--------------+
-          |                             |
-     JWT Authentication            Socket.IO
-          |                             |
-          +--------------+--------------+
-                         |
-                    MongoDB
-                         |
-          +--------------+--------------+
-          |              |              |
-       Users         Customers     Conversations
-                                      |
-                                   Messages
+                       CONNECTDESK
+                            |
+             +--------------+--------------+
+             |                             |
+       Customer Website              Support Dashboard
+             |                             |
+        Chat Widget                  React Application
+             |                             |
+             +--------------+--------------+
+                            |
+                       REST APIs
+                            |
+                     Express Server
+                            |
+             +--------------+--------------+
+             |                             |
+       Authentication                 Socket.IO
+             |                             |
+             +--------------+--------------+
+                            |
+                         MongoDB
+                            |
+             +--------------+--------------+
+             |              |              |
+           Users         Customers    Conversations
+                                           |
+                                        Messages
 ```
 
-### Real-Time Messaging Flow
+### Real-Time Messaging Workflow
 
-1. A customer opens the embedded chat widget.
-2. The widget validates the workspace and website origin.
-3. The customer is identified and authenticated.
-4. A customer message is sent to the backend.
-5. The backend stores the message in MongoDB.
+1. A customer opens the ConnectDesk chat widget on a supported website.
+2. The widget identifies the workspace and validates the website origin.
+3. The customer is identified and authenticated through the widget authentication flow.
+4. The customer sends a message through the widget.
+5. The backend validates the request and stores the message in MongoDB.
 6. Socket.IO delivers the message to authorized conversation participants.
-7. The agent replies from the support dashboard.
-8. The customer receives the reply without refreshing the page.
+7. The support agent replies through the dashboard.
+8. The customer receives the response without refreshing the page.
+
+---
 
 ## 📂 Project Structure
 
@@ -181,20 +213,22 @@ connectdesk/
 └── README.md
 ```
 
-*The structure above describes the main application areas; individual folders may contain additional files.*
+*This shows the main application structure. Additional files and nested folders are omitted for readability.*
 
-## ⚙️ Getting Started
+---
+
+## ⚙️ Installation & Setup
 
 ### Prerequisites
 
-Install the following before running the project:
+Install the following:
 
-- Node.js and npm.
-- MongoDB (local installation or MongoDB Atlas).
-- Git.
-- A code editor such as VS Code.
+- Node.js and npm
+- MongoDB local installation or MongoDB Atlas
+- Git
+- Visual Studio Code or another code editor
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/ParavinMulla786/connectdesk.git
@@ -204,85 +238,94 @@ git clone https://github.com/ParavinMulla786/connectdesk.git
 cd connectdesk
 ```
 
-### 2. Install Dependencies
-
-Install backend dependencies:
+### Step 2: Install Backend Dependencies
 
 ```bash
 cd server
 npm install
 ```
 
-Install frontend dependencies:
+### Step 3: Install Frontend Dependencies
+
+Open another terminal from the project root:
 
 ```bash
-cd ../client
+cd client
 npm install
 ```
 
-### 3. Configure Environment Variables
+### Step 4: Configure Environment Variables
 
-Create the backend `.env` file using the variable names and configuration expected by the existing backend source code.
+Create the required `.env` files for the backend and frontend.
 
-Configure your MongoDB connection, authentication secrets, server port, frontend origin, and widget authentication settings.
+Configure the environment variables required by the application source code, including:
 
-Create the frontend environment file using the variable names expected by the existing Vite application.
+- MongoDB connection string.
+- Backend server port.
+- JWT authentication secret.
+- Widget JWT authentication secret.
+- Frontend application URL.
+- Frontend API base URL.
 
-**Important:** Never commit `.env` files, database credentials, or JWT secrets to GitHub.
+Use the exact variable names expected by the existing application configuration.
 
-### 4. Start MongoDB
+**Security:** Never commit `.env` files, database credentials, or authentication secrets to GitHub.
 
-Make sure your MongoDB service is running and the configured database is accessible.
+### Step 5: Start MongoDB
 
-### 5. Start the Backend
+Make sure your local MongoDB service is running or your configured MongoDB Atlas database is accessible.
 
-Open a terminal:
+### Step 6: Start the Backend
+
+From the `server` directory:
 
 ```bash
-cd server
 npm run dev
 ```
 
-Backend:
+Backend URL:
 
 ```text
 http://localhost:5000
 ```
 
-Health endpoint:
+Health check:
 
 ```text
 http://localhost:5000/api/health
 ```
 
-### 6. Start the Frontend
+### Step 7: Start the Frontend
 
-Open another terminal:
+From the `client` directory, open another terminal:
 
 ```bash
-cd client
 npm run dev
 ```
 
-Frontend:
+Frontend URL:
 
 ```text
 http://localhost:5173
 ```
 
-### 7. Open ConnectDesk
+### Step 8: Access ConnectDesk
 
-Visit:
+Open your browser:
 
 ```text
 http://localhost:5173
 ```
 
-Register an administrator account and create a workspace. You can then log in and use the support dashboard.
+Register an administrator account to create a workspace, then log in to access the dashboard.
 
-## 🧪 Testing
+---
 
-Run backend automated tests from the project root:
+## 🧪 Testing & Build
+
+### Run Backend Tests
+
+From the project root:
 
 ```bash
 npm test
@@ -290,100 +333,123 @@ npm test
 
 The current automated test suite covers:
 
-- Health endpoint.
+- Health endpoint response.
 - Unknown API route handling.
-- Registration validation.
+- Registration field validation.
 - Email validation.
 - Login validation.
-- Authentication-protected agent endpoints.
+- Protected agent API authentication.
 
-Build the frontend:
+**Current test status:** 7 automated tests passing.
+
+### Build Frontend
+
+From the project root:
 
 ```bash
 npm run build
 ```
 
-Build the customer widget using the client package script:
+### Build Customer Chat Widget
+
+From the client directory:
 
 ```bash
-cd client
 npm run build:widget
 ```
 
+---
+
 ## 🔌 API Overview
 
-The backend exposes REST APIs under `/api`.
+The backend exposes RESTful APIs under the `/api` base path.
 
-| Module | Endpoint | Purpose |
+| Module | Endpoint | Description |
 |---|---|---|
-| Health | `GET /api/health` | Check server health |
+| Health | `GET /api/health` | Server health check |
 | Authentication | `/api/auth` | Registration, login and current user |
-| Conversations | `/api/conversations` | List and manage conversations |
-| Messages | `/api/messages` | Retrieve, send and mark messages as read |
-| Customers | `/api/customers` | Retrieve workspace customers |
-| Agents | `/api/agents` | Manage and list workspace agents |
-| Workspace | `/api/workspaces` | Retrieve and update workspace settings |
+| Conversations | `/api/conversations` | Conversation management |
+| Messages | `/api/messages` | Message retrieval, sending and read status |
+| Customers | `/api/customers` | Customer management |
+| Agents | `/api/agents` | Agent listing and management |
+| Workspace | `/api/workspaces` | Workspace settings |
 
-Most dashboard endpoints require JWT authentication. Widget endpoints use widget-specific authentication and workspace validation.
+Dashboard endpoints use JWT authentication where required. Customer widget endpoints use widget-specific authentication and workspace validation.
+
+---
 
 ## 🖥️ Main Application Pages
 
-| Page | Description |
+| Page | Functionality |
 |---|---|
-| Login | User authentication |
 | Register | Create an account and workspace |
+| Login | Authenticate dashboard users |
 | Dashboard | Workspace overview |
-| Inbox | Manage customer conversations |
-| Conversation | View and reply to messages |
+| Inbox | View and manage conversations |
+| Conversation | Exchange real-time messages |
 | Customers | View customer information |
-| Agents | View workspace agents and presence |
-| Settings | Manage workspace configuration |
-| Widget Preview | Demonstrate the customer chat experience |
+| Agents | View agents and their availability |
+| Settings | Configure workspace settings |
+| Widget Preview | Demonstrate customer chat integration |
 
-## 🔒 Security Considerations
+---
 
-ConnectDesk includes several security controls:
+## 🔒 Security Implementation
 
-- JWT-based authentication.
+Security is an important part of the ConnectDesk architecture.
+
+Implemented controls include:
+
 - Password hashing.
+- JWT-based dashboard authentication.
+- Separate widget customer authentication.
 - Role-based authorization.
 - Workspace-level data isolation.
-- Widget origin and allowed-domain validation.
-- Widget customer JWT verification.
-- Protected Socket.IO conversation access.
+- Allowed-domain and origin validation.
+- Conversation-level access checks.
+- Protected Socket.IO conversation rooms.
+- CORS configuration.
+- Helmet security headers.
 - API rate limiting.
-- HTTP security headers.
 - Input validation and centralized error handling.
 
-Production deployment should additionally use HTTPS, strong independent secrets, secure environment configuration, and a production MongoDB database.
+**Production deployment considerations:** Use HTTPS, strong independent secrets, secure environment configuration, production database credentials, and appropriately configured CORS and allowed domains.
 
-## 🚀 Future Improvements
+---
 
-Potential improvements for future versions include:
+## 🚀 Future Enhancements
+
+Potential improvements for future versions:
 
 - Email notifications for new customer messages.
 - File and image attachments.
 - Advanced analytics and reporting.
 - Conversation tags and priority management.
-- Automated assignment rules.
+- Automated conversation assignment.
 - Docker-based deployment.
 - Expanded integration and end-to-end testing.
 
-These are planned improvements, not claims about currently implemented functionality.
+*These are planned improvements and are not represented as currently implemented features.*
 
-## 🎯 Learning Outcomes
+---
 
-This project helped demonstrate practical experience with:
+## 🎯 Technical Concepts Demonstrated
 
-- Building a full-stack MERN application.
-- Designing RESTful APIs.
-- Implementing JWT authentication and role-based access.
-- Designing workspace-based multi-tenant data access.
-- Implementing real-time communication with Socket.IO.
-- Managing MongoDB schemas and relationships.
-- Integrating frontend and backend systems.
-- Testing API behavior.
-- Using Git and GitHub for source control.
+Through ConnectDesk, the project demonstrates practical implementation of:
+
+- Full-stack MERN application development.
+- RESTful API architecture.
+- JWT authentication and role-based authorization.
+- Multi-tenant SaaS architecture.
+- Workspace-level data isolation.
+- Socket.IO real-time communication.
+- MongoDB schema design and Mongoose.
+- Middleware-based security.
+- Frontend and backend integration.
+- API testing and debugging.
+- Git and GitHub version control.
+
+---
 
 ## 👩‍💻 Developer
 
@@ -391,14 +457,10 @@ This project helped demonstrate practical experience with:
 
 B.Tech Computer Science Engineering | MERN Stack Developer
 
-- GitHub: [ParavinMulla786](https://github.com/ParavinMulla786)
-- LinkedIn: [Paravin Mulla](https://linkedin.com/in/paravin-mulla-bb2abb2b7/)
-- Portfolio: [paravin-portfolio.vercel.app](https://paravin-portfolio.vercel.app/)
-
-## 📄 License
-
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+- **GitHub:** [ParavinMulla786](https://github.com/ParavinMulla786)
+- **LinkedIn:** [Paravin Mulla](https://linkedin.com/in/paravin-mulla-bb2abb2b7/)
+- **Portfolio:** [paravin-portfolio.vercel.app](https://paravin-portfolio.vercel.app/)
 
 ---
 
-**Built with React, Node.js, Express, MongoDB, and Socket.IO.**
+**ConnectDesk — Bringing customer conversations and support teams together in real time.**
